@@ -1,0 +1,41 @@
+@model CreditCardEncryption.Models.Person
+
+@{
+    ViewData["Title"] = "Persoon verwijderen";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h2 class="mb-0"><i class="bi bi-trash-fill me-2"></i>Persoon verwijderen</h2>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle me-1"></i>
+                    Weet u zeker dat u deze persoon wilt verwijderen? Dit kan niet ongedaan worden gemaakt.
+                </div>
+
+                <dl class="row">
+                    <dt class="col-sm-4">Naam</dt>
+                    <dd class="col-sm-8">@Model.FirstName @Model.LastName</dd>
+
+                    <dt class="col-sm-4">E-mailadres</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+                </dl>
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-1"></i>Ja, verwijderen
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Annuleren
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
