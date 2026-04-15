@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4"><i class="bi bi-credit-card-2-front me-2"></i>CreditCard Encryptie</h1>
+    <p class="lead text-muted">Versleutel creditcardnummers met AES-256 en sla persoonsgegevens veilig op.</p>
+    <hr class="my-4" />
+    <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center mt-2">
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-lock-fill display-5 text-primary"></i>
+                    <h5 class="card-title mt-2">Creditcard Versleutelen</h5>
+                    <p class="card-text text-muted">Voer een creditcardnummer in en bekijk de AES-256 versleutelde waarde.</p>
+                    <a asp-controller="Encrypt" asp-action="Index" class="btn btn-primary">
+                        <i class="bi bi-lock me-1"></i>Versleutelen
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-people-fill display-5 text-success"></i>
+                    <h5 class="card-title mt-2">Persoonsgegevens Opslaan</h5>
+                    <p class="card-text text-muted">Sla persoonsgegevens op in de database. Het creditcardnummer wordt versleuteld opgeslagen.</p>
+                    <a asp-controller="Persons" asp-action="Index" class="btn btn-success">
+                        <i class="bi bi-people me-1"></i>Personen beheren
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+@model CreditCardEncryption.Models.Person
+
+@{
+    ViewData["Title"] = "Persoondetails";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-person-fill me-2"></i>Persoondetails</h2>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">ID</dt>
+                    <dd class="col-sm-8">@Model.Id</dd>
+
+                    <dt class="col-sm-4">Voornaam</dt>
+                    <dd class="col-sm-8">@Model.FirstName</dd>
+
+                    <dt class="col-sm-4">Achternaam</dt>
+                    <dd class="col-sm-8">@Model.LastName</dd>
+
+                    <dt class="col-sm-4">E-mailadres</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+
+                    <dt class="col-sm-4">Creditcard (versleuteld)</dt>
+                    <dd class="col-sm-8">
+                        <code class="text-break">@Model.EncryptedCreditCardNumber</code>
+                    </dd>
+
+                    <dt class="col-sm-4">Creditcard (ontsleuteld)</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge bg-warning text-dark fs-6">@ViewBag.DecryptedCreditCard</span>
+                    </dd>
+
+                    <dt class="col-sm-4">Aangemaakt op</dt>
+                    <dd class="col-sm-8">@Model.CreatedAt.ToLocalTime().ToString("dd-MM-yyyy HH:mm")</dd>
+                </dl>
+
+                <div class="d-flex gap-2 mt-3">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Terug naar overzicht
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+                        <i class="bi bi-trash me-1"></i>Verwijderen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

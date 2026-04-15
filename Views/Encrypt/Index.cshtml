@@ -1,0 +1,55 @@
+@model CreditCardEncryption.Models.EncryptViewModel
+
+@{
+    ViewData["Title"] = "Creditcard Versleutelen";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-lock-fill me-2"></i>Creditcard Versleutelen (AES)</h2>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Voer een creditcardnummer in om het te versleutelen met AES-256 encryptie.</p>
+
+                <form asp-action="Index" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="CreditCardNumber" class="form-label fw-semibold"></label>
+                        <input asp-for="CreditCardNumber" class="form-control" placeholder="bijv. 4111111111111111" maxlength="19" />
+                        <span asp-validation-for="CreditCardNumber" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-shield-lock me-1"></i>Versleutel
+                    </button>
+                </form>
+
+                @if (!string.IsNullOrEmpty(Model.EncryptedResult))
+                {
+                    <hr />
+                    <div class="alert alert-success mt-3">
+                        <h5 class="alert-heading"><i class="bi bi-check-circle me-1"></i>Versleuteling geslaagd</h5>
+                        <p class="mb-1"><strong>Origineel:</strong> <code>@Model.CreditCardNumber</code></p>
+                        <p class="mb-0"><strong>Versleuteld (AES Base64):</strong></p>
+                        <div class="input-group mt-1">
+                            <input type="text" class="form-control font-monospace" id="encryptedResult"
+                                   value="@Model.EncryptedResult" readonly />
+                            <button class="btn btn-outline-secondary" type="button"
+                                    onclick="navigator.clipboard.writeText(document.getElementById('encryptedResult').value)"
+                                    title="Kopieer naar klembord">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
